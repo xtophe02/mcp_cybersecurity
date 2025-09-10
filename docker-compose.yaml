@@ -1,0 +1,10 @@
+services:
+  phish-demo:
+    build: ./server
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+    volumes:
+      - ./server/site:/app/site:ro
+      - ./artifacts:/app/artifacts

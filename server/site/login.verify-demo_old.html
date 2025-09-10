@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Sign in</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet" />
+  <!-- CSP: allow Tailwind CDN script -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self';
+                 img-src 'self' data:;
+                 style-src 'self' 'unsafe-inline';
+                 script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com">
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Subtle background like Microsoft login */
+    body{
+      background: radial-gradient(1200px 600px at 50% -10%, #f1f5f9 0%, #e5eef9 20%, #eef2f7 55%, #f7f8fb 100%);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Demo banner -->
+  <div class="w-full text-center text-yellow-900 bg-yellow-100 border-b border-yellow-200 py-2 text-sm font-semibold tracking-wide">
+    TRAINING DEMO — DO NOT ENTER REAL CREDENTIALS • Not affiliated with Microsoft
+  </div>
+
+  <!-- Shell -->
+  <div class="min-h-[calc(100vh-40px)] grid md:grid-cols-2">
+    <!-- Left panel (brand-ish) -->
+    <div class="hidden md:flex items-center justify-center p-8">
+      <div class="w-full max-w-md">
+        <div class="rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 shadow-xl p-8 text-white">
+          <div class="text-2xl font-semibold tracking-tight">Account sign-in</div>
+          <p class="mt-3 text-white/80 leading-relaxed">
+            For your security, you may be asked to verify recent activity.
+          </p>
+          <hr class="my-6 border-white/20">
+          <ul class="space-y-2 text-sm text-white/90">
+            <li class="flex items-start gap-2">
+              <span class="mt-[2px] inline-block h-2 w-2 rounded-full bg-emerald-300"></span>
+              Work or school account experience
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="mt-[2px] inline-block h-2 w-2 rounded-full bg-emerald-300"></span>
+              Modern authentication with additional verification
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="mt-[2px] inline-block h-2 w-2 rounded-full bg-emerald-300"></span>
+              Single sign-on enabled environments
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel (sign-in card) -->
+    <div class="flex items-center justify-center p-6 md:p-10">
+      <div class="w-full max-w-md">
+        <div class="bg-white shadow-xl rounded-xl border border-slate-200">
+          <div class="px-8 pt-8 pb-6">
+            <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Sign in</h1>
+            <p class="mt-2 text-slate-600 text-sm">
+              Verify your recent sign-in to help protect your account.
+            </p>
+          </div>
+
+          <form class="px-8 pb-8" action="/submit" method="POST" autocomplete="off">
+            <!-- carry session from server -->
+            <input type="hidden" name="session" value="{{SESSION}}">
+
+            <!-- Session & status (readonly so they submit if needed elsewhere) -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-600">Session ID</label>
+                <input id="session" type="text" value="{{SESSION}}" readonly
+                       class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 bg-slate-50 focus:outline-none">
+                <p class="mt-1 text-[11px] text-slate-500">Read from <code>?session=...</code> in the link</p>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-600">Status</label>
+                <input id="status" type="text" value="Unverified" readonly
+                       class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 bg-slate-50">
+              </div>
+            </div>
+
+            <!-- Account (readonly) -->
+            <div class="mt-4">
+              <label class="block text-xs font-medium text-slate-600">Account</label>
+              <input name="acct" type="text" value="christophe.moreira@outlook.com" readonly
+                     class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 bg-slate-50">
+            </div>
+
+            <!-- Password -->
+            <div class="mt-4">
+              <label class="block text-xs font-medium text-slate-600">Password <span class="text-rose-500 font-normal">(DEMO — do not use real)</span></label>
+              <input name="password" type="password" inputmode="text" autocomplete="off" placeholder="e.g., Demo-Password!"
+                     required
+                     class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600">
+            </div>
+
+            <!-- OTP -->
+            <div class="mt-4">
+              <label class="block text-xs font-medium text-slate-600">Authenticator code (DEMO)</label>
+              <input name="otp" type="number" inputmode="numeric" pattern="\\d{6}" autocomplete="one-time-code" placeholder="123456"
+                     required
+                     class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600">
+              <p class="mt-1 text-[11px] text-slate-500">Six digits; demo only.</p>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit"
+                    class="mt-6 w-full inline-flex items-center justify-center rounded-md bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 font-semibold shadow-sm transition">
+              Verify
+            </button>
+
+            <!-- Footer links (non-functional) -->
+            <div class="mt-4 flex items-center justify-between text-sm">
+              <span class="text-blue-700/80">Can’t access your account?</span>
+              <span class="text-slate-500">Sign-in options</span>
+            </div>
+
+            <p class="mt-4 text-[11px] text-slate-500">
+              Training environment — submitted values will be shown on the next page and then discarded.
+            </p>
+          </form>
+        </div>
+
+        <p class="mt-4 text-[11px] text-slate-500 text-center">
+          This is a <b>training demo</b> for education. No data is persisted.
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
